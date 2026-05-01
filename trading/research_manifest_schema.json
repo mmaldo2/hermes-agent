@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermes.local/trading/fast-desk/research-manifest-v1.schema.json",
+  "title": "Fast-Desk Research Manifest V1",
+  "description": "Research-only non-code manifest for upstream fast-desk strategy hypotheses. Manifests may feed deterministic research evaluation, but must not mutate live, shadow, paper, or runtime config directly.",
+  "type": "object",
+  "propertyNames": {
+    "not": {
+      "pattern": "(?i)^[^a-z0-9]*(?:c[^a-z0-9]*a[^a-z0-9]*n[^a-z0-9]*d[^a-z0-9]*i[^a-z0-9]*d[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*h[^a-z0-9]*a[^a-z0-9]*d[^a-z0-9]*o[^a-z0-9]*w[^a-z0-9]*r[^a-z0-9]*e[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*s[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|r[^a-z0-9]*u[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*i[^a-z0-9]*m[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|p[^a-z0-9]*a[^a-z0-9]*p[^a-z0-9]*e[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|l[^a-z0-9]*i[^a-z0-9]*v[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*x[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*u[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*u[^a-z0-9]*l[^a-z0-9]*e|s[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*d[^a-z0-9]*b[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*o[^a-z0-9]*u[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|i[^a-z0-9]*m[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*r[^a-z0-9]*t[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*i[^a-z0-9]*n[^a-z0-9]*t|c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|c[^a-z0-9]*a[^a-z0-9]*l[^a-z0-9]*l[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e|c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e)[^a-z0-9]*$"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "family",
+    "universe",
+    "session_policy",
+    "entry_template",
+    "exit_template",
+    "filters",
+    "regime_target",
+    "expected_edge_statement",
+    "invalidation_rule",
+    "risk_envelope",
+    "generation_source"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "fast_desk_research_manifest_v1"
+    },
+    "promotion_boundary": {
+      "const": "research_only_manifest_not_runtime_config"
+    },
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,127}$"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "breakout_basic",
+        "breakout_activity",
+        "breakout_leadership",
+        "breakout_retest",
+        "failed_breakout_reversion",
+        "event_shock_fade",
+        "relative_strength_continuation",
+        "regime_gated_breakout"
+      ]
+    },
+    "universe": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "session_policy": {
+      "type": "object",
+      "propertyNames": {
+        "not": {
+          "pattern": "(?i)^[^a-z0-9]*(?:c[^a-z0-9]*a[^a-z0-9]*n[^a-z0-9]*d[^a-z0-9]*i[^a-z0-9]*d[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*h[^a-z0-9]*a[^a-z0-9]*d[^a-z0-9]*o[^a-z0-9]*w[^a-z0-9]*r[^a-z0-9]*e[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*s[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|r[^a-z0-9]*u[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*i[^a-z0-9]*m[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|p[^a-z0-9]*a[^a-z0-9]*p[^a-z0-9]*e[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|l[^a-z0-9]*i[^a-z0-9]*v[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*x[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*u[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*u[^a-z0-9]*l[^a-z0-9]*e|s[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*d[^a-z0-9]*b[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*o[^a-z0-9]*u[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|i[^a-z0-9]*m[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*r[^a-z0-9]*t[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*i[^a-z0-9]*n[^a-z0-9]*t|c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|c[^a-z0-9]*a[^a-z0-9]*l[^a-z0-9]*l[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e|c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e)[^a-z0-9]*$"
+        }
+      },
+      "required": [
+        "name",
+        "start_hour_utc",
+        "end_hour_utc"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_hour_utc": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23
+        },
+        "end_hour_utc": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "entry_template": {
+      "$ref": "#/$defs/template"
+    },
+    "exit_template": {
+      "$ref": "#/$defs/template"
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/freeObject"
+      }
+    },
+    "regime_target": {
+      "$ref": "#/$defs/nonEmptyFreeObject"
+    },
+    "expected_edge_statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invalidation_rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "risk_envelope": {
+      "type": "object",
+      "propertyNames": {
+        "not": {
+          "pattern": "(?i)^[^a-z0-9]*(?:c[^a-z0-9]*a[^a-z0-9]*n[^a-z0-9]*d[^a-z0-9]*i[^a-z0-9]*d[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*h[^a-z0-9]*a[^a-z0-9]*d[^a-z0-9]*o[^a-z0-9]*w[^a-z0-9]*r[^a-z0-9]*e[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*s[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|r[^a-z0-9]*u[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*i[^a-z0-9]*m[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|p[^a-z0-9]*a[^a-z0-9]*p[^a-z0-9]*e[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|l[^a-z0-9]*i[^a-z0-9]*v[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*x[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*u[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*u[^a-z0-9]*l[^a-z0-9]*e|s[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*d[^a-z0-9]*b[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*o[^a-z0-9]*u[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|i[^a-z0-9]*m[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*r[^a-z0-9]*t[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*i[^a-z0-9]*n[^a-z0-9]*t|c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|c[^a-z0-9]*a[^a-z0-9]*l[^a-z0-9]*l[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e|c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e)[^a-z0-9]*$"
+        }
+      },
+      "required": [
+        "max_notional_usd",
+        "max_open_positions",
+        "execution_profile"
+      ],
+      "properties": {
+        "max_notional_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "max_open_positions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "execution_profile": {
+          "type": "string",
+          "enum": [
+            "research_only_no_execution",
+            "paper_research_only",
+            "shadow_research_only"
+          ]
+        }
+      },
+      "minProperties": 3,
+      "additionalProperties": false
+    },
+    "generation_source": {
+      "$ref": "#/$defs/nonEmptyFreeObject"
+    },
+    "parent_candidate_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "metadata": {
+      "$ref": "#/$defs/freeObject"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "breakout_basic"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry_template": {
+            "properties": {
+              "template_id": {
+                "const": "breakout_basic"
+              }
+            }
+          },
+          "exit_template": {
+            "properties": {
+              "template_id": {
+                "const": "stop_take_hold"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "breakout_activity"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry_template": {
+            "properties": {
+              "template_id": {
+                "const": "breakout_activity"
+              }
+            }
+          },
+          "exit_template": {
+            "properties": {
+              "template_id": {
+                "const": "stop_take_hold"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "breakout_leadership"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry_template": {
+            "properties": {
+              "template_id": {
+                "const": "breakout_leadership"
+              }
+            }
+          },
+          "exit_template": {
+            "properties": {
+              "template_id": {
+                "const": "stop_take_hold"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "breakout_retest"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry_template": {
+            "properties": {
+              "template_id": {
+                "const": "breakout_retest"
+              }
+            }
+          },
+          "exit_template": {
+            "properties": {
+              "template_id": {
+                "const": "stop_take_hold"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "failed_breakout_reversion"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry_template": {
+            "properties": {
+              "template_id": {
+                "const": "failed_breakout_reversion"
+              }
+            }
+          },
+          "exit_template": {
+            "properties": {
+              "template_id": {
+                "const": "mean_reversion_stop_take_hold"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "event_shock_fade"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry_template": {
+            "properties": {
+              "template_id": {
+                "const": "event_shock_fade"
+              }
+            }
+          },
+          "exit_template": {
+            "properties": {
+              "template_id": {
+                "const": "shock_fade_stop_take_hold"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "relative_strength_continuation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry_template": {
+            "properties": {
+              "template_id": {
+                "const": "relative_strength_continuation"
+              }
+            }
+          },
+          "exit_template": {
+            "properties": {
+              "template_id": {
+                "const": "stop_take_hold"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "regime_gated_breakout"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry_template": {
+            "properties": {
+              "template_id": {
+                "const": "regime_gated_breakout"
+              }
+            }
+          },
+          "exit_template": {
+            "properties": {
+              "template_id": {
+                "const": "stop_take_hold"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "template": {
+      "type": "object",
+      "propertyNames": {
+        "not": {
+          "pattern": "(?i)^[^a-z0-9]*(?:c[^a-z0-9]*a[^a-z0-9]*n[^a-z0-9]*d[^a-z0-9]*i[^a-z0-9]*d[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*h[^a-z0-9]*a[^a-z0-9]*d[^a-z0-9]*o[^a-z0-9]*w[^a-z0-9]*r[^a-z0-9]*e[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*s[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|r[^a-z0-9]*u[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*i[^a-z0-9]*m[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|p[^a-z0-9]*a[^a-z0-9]*p[^a-z0-9]*e[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|l[^a-z0-9]*i[^a-z0-9]*v[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*x[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*u[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*u[^a-z0-9]*l[^a-z0-9]*e|s[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*d[^a-z0-9]*b[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*o[^a-z0-9]*u[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|i[^a-z0-9]*m[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*r[^a-z0-9]*t[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*i[^a-z0-9]*n[^a-z0-9]*t|c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|c[^a-z0-9]*a[^a-z0-9]*l[^a-z0-9]*l[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e|c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e)[^a-z0-9]*$"
+        }
+      },
+      "required": [
+        "template_id",
+        "parameters"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "$ref": "#/$defs/freeObject"
+        }
+      },
+      "additionalProperties": false
+    },
+    "freeObject": {
+      "type": "object",
+      "propertyNames": {
+        "not": {
+          "pattern": "(?i)^[^a-z0-9]*(?:c[^a-z0-9]*a[^a-z0-9]*n[^a-z0-9]*d[^a-z0-9]*i[^a-z0-9]*d[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*h[^a-z0-9]*a[^a-z0-9]*d[^a-z0-9]*o[^a-z0-9]*w[^a-z0-9]*r[^a-z0-9]*e[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*s[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|r[^a-z0-9]*u[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*i[^a-z0-9]*m[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|p[^a-z0-9]*a[^a-z0-9]*p[^a-z0-9]*e[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|l[^a-z0-9]*i[^a-z0-9]*v[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*x[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*u[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*u[^a-z0-9]*l[^a-z0-9]*e|s[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*d[^a-z0-9]*b[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*o[^a-z0-9]*u[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|i[^a-z0-9]*m[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*r[^a-z0-9]*t[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*i[^a-z0-9]*n[^a-z0-9]*t|c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|c[^a-z0-9]*a[^a-z0-9]*l[^a-z0-9]*l[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e|c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e)[^a-z0-9]*$"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/safeJson"
+      }
+    },
+    "nonEmptyFreeObject": {
+      "type": "object",
+      "propertyNames": {
+        "not": {
+          "pattern": "(?i)^[^a-z0-9]*(?:c[^a-z0-9]*a[^a-z0-9]*n[^a-z0-9]*d[^a-z0-9]*i[^a-z0-9]*d[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*h[^a-z0-9]*a[^a-z0-9]*d[^a-z0-9]*o[^a-z0-9]*w[^a-z0-9]*r[^a-z0-9]*e[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*s[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|r[^a-z0-9]*u[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*i[^a-z0-9]*m[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|p[^a-z0-9]*a[^a-z0-9]*p[^a-z0-9]*e[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|l[^a-z0-9]*i[^a-z0-9]*v[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*x[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*u[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*u[^a-z0-9]*l[^a-z0-9]*e|s[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*d[^a-z0-9]*b[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*o[^a-z0-9]*u[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|i[^a-z0-9]*m[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*r[^a-z0-9]*t[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*i[^a-z0-9]*n[^a-z0-9]*t|c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|c[^a-z0-9]*a[^a-z0-9]*l[^a-z0-9]*l[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e|c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e)[^a-z0-9]*$"
+        }
+      },
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/safeJson"
+      }
+    },
+    "safeJson": {
+      "anyOf": [
+        {
+          "type": "object",
+          "propertyNames": {
+            "not": {
+              "pattern": "(?i)^[^a-z0-9]*(?:c[^a-z0-9]*a[^a-z0-9]*n[^a-z0-9]*d[^a-z0-9]*i[^a-z0-9]*d[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*h[^a-z0-9]*a[^a-z0-9]*d[^a-z0-9]*o[^a-z0-9]*w[^a-z0-9]*r[^a-z0-9]*e[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*s[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|r[^a-z0-9]*u[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*i[^a-z0-9]*m[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|p[^a-z0-9]*a[^a-z0-9]*p[^a-z0-9]*e[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|l[^a-z0-9]*i[^a-z0-9]*v[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*x[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*u[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*u[^a-z0-9]*l[^a-z0-9]*e|s[^a-z0-9]*t[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*e[^a-z0-9]*d[^a-z0-9]*b[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|s[^a-z0-9]*o[^a-z0-9]*u[^a-z0-9]*r[^a-z0-9]*c[^a-z0-9]*e[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|p[^a-z0-9]*y[^a-z0-9]*t[^a-z0-9]*h[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e|i[^a-z0-9]*m[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*r[^a-z0-9]*t[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|e[^a-z0-9]*n[^a-z0-9]*t[^a-z0-9]*r[^a-z0-9]*y[^a-z0-9]*p[^a-z0-9]*o[^a-z0-9]*i[^a-z0-9]*n[^a-z0-9]*t|c[^a-z0-9]*o[^a-z0-9]*n[^a-z0-9]*f[^a-z0-9]*i[^a-z0-9]*g[^a-z0-9]*p[^a-z0-9]*a[^a-z0-9]*t[^a-z0-9]*h|c[^a-z0-9]*a[^a-z0-9]*l[^a-z0-9]*l[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*l[^a-z0-9]*e|c[^a-z0-9]*o[^a-z0-9]*d[^a-z0-9]*e)[^a-z0-9]*$"
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/safeJson"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/safeJson"
+          }
+        },
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      ]
+    }
+  }
+}
